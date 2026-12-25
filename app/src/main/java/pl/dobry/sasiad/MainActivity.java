@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
             card.addView(text(o.optString("category")+"  •  "+o.optString("reward")+" zł",14,green));
             card.addView(text(o.optString("description"),15,Color.DKGRAY));
             Button reply=new Button(this); reply.setText(o.optBoolean("replied") ? "Вы откликнулись" : "Откликнуться");
-            reply.setEnabled(!o.optBoolean("replied")); reply.setOnClickListener(v->{o.put("replied",true);save();render();});
+            reply.setEnabled(!o.optBoolean("replied")); reply.setOnClickListener(v->{try{o.put("replied",true);}catch(Exception ignored){} save();render();});
             card.addView(reply);
             LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=dp(12); list.addView(card,lp);
         }
